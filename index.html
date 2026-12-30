@@ -7,12 +7,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- HTML Meta Tags -->
   <title>Coordinated Humanoid Manipulation with Choice Policies</title>
-  <meta name="description" content="Coordinated Humanoid Manipulation with Choice Policies" />
-  <meta property="og:image" content="./imgs/teaser.png" />
+  <meta name="description" content="Choice Policy predicts several ways to move in one forward pass and selects the trajectory with the lowest predicted error. We use it to coordinate a humanoid’s gaze, hands, and footsteps as it loads a dishwasher and wipes a whiteboard." />
+  <meta property="og:url" content="https://choice-policy.github.io/" />
+  <meta property="og:image" content="https://choice-policy.github.io/images/teaser.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A humanoid lowering a blue plate into a dishwasher rack." />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Coordinated Humanoid Manipulation with Choice Policies" />
-  <meta property="og:description" content="We present a teleoperation system and a policy learning framework for coordinated humanoid manipulation." />
+  <meta property="og:description" content="Choice Policy predicts several ways to move in one forward pass and selects the trajectory with the lowest predicted error. We use it to coordinate a humanoid’s gaze, hands, and footsteps as it loads a dishwasher and wipes a whiteboard." />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous" />
 
@@ -107,43 +112,12 @@
 
     .video-container video {
       width: 100%;
+      aspect-ratio: 16 / 9;
       display: block;
     }
 
     .my-5 h3 {
       text-align: center;
-    }
-
-    /* === Slider core === */
-    .slider-wrapper {
-      position: relative;
-      width: 100%;
-      max-width: 850px;
-      margin: 2rem auto;
-    }
-
-    .slider-container {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      overflow: hidden;
-      border-radius: 1rem;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
-    }
-
-    .slider-track {
-      display: flex;
-      width: 100%;
-      height: 99.5%;
-      transition: transform 0.45s ease-in-out;
-    }
-
-    .slide-video {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
     }
 
     .quick-links {
@@ -157,66 +131,77 @@
       text-decoration: underline;
     }
 
-    .nav-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 2rem;
-      padding: 0.5rem 0.9rem;
-      line-height: 1;
-      border-radius: 999px;
-      background: #333;
-      color: white;
-      border: none;
-      cursor: pointer;
-      transition: background 0.3s ease, box-shadow 0.3s ease;
-      z-index: 2;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    .overview { font-size: 1.1rem; }
+
+    .selection-demo {
+      max-width: 850px;
+      margin: 1.5rem auto 0;
     }
 
-    .nav-arrow-left {
-      left: -40px;
+    .demo-caption {
+      margin: .85rem 0 0;
+      line-height: 1.5;
     }
 
-    .nav-arrow-right {
-      right: -40px;
-    }
-
-    @media (max-width: 768px) {
-      .nav-arrow-left {
-        left: -20px;
-      }
-
-      .nav-arrow-right {
-        right: -20px;
-      }
-    }
-
-    .nav-arrow:hover {
-      background: #555;
-    }
-
-    .slider-indicators {
-      display: flex;
-      justify-content: center;
-      gap: 0.6rem;
-      margin-top: 0.75rem;
-    }
-
-    .slider-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 999px;
-      border: none;
-      background: #ccc;
+    .video-seek {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
       padding: 0;
+      text-decoration: underline;
+      text-underline-offset: .16em;
+      font-variant-numeric: tabular-nums;
       cursor: pointer;
-      transition: background 0.25s ease, transform 0.25s ease;
     }
 
-    .slider-dot.active {
-      background: #333;
-      transform: scale(1.2);
+    .video-seek:hover { color: #075a86; }
+    .video-seek:focus-visible { outline: 2px solid #075a86; }
+    .task-demo, .selection-demo { scroll-margin-top: 1.5rem; }
+
+    .method-figure {
+      display: block;
+      width: 60%;
+      margin-inline: auto;
+    }
+
+    .method-figure img {
+      display: block;
+      width: 100%;
+      cursor: zoom-in;
+    }
+
+    @media (max-width: 767.98px) {
+      .method-figure { width: 100%; }
+      .container-fluid.my-5 { margin-top: 1.25rem !important; }
+      .mtitle {
+        font-size: clamp(1.55rem, 7.3vw, 2.1rem);
+        line-height: 1.18;
+        letter-spacing: 0;
+        text-wrap: balance;
+      }
+      .mauthors { gap: .1rem .55rem; }
+      .quick-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: .4rem 1rem;
+        font-size: .94rem;
+      }
+      .quick-links a { margin: 0; white-space: nowrap; }
+      .overview { font-size: 1rem; }
+    }
+
+    .citation {
+      width: max-content;
+      max-width: 100%;
+      margin: 0 auto;
+      overflow-x: auto;
+      text-align: left;
+      font-size: clamp(.85rem, 1.75vw, 1rem);
+      tab-size: 4em;
+      line-height: 1.6;
+      white-space: pre;
     }
 
     .abstract-section p {
@@ -235,7 +220,7 @@
     </div>
 
     <div class="text-center mauthors" style="line-height: 1.6; margin-top: 1rem;">
-      <span class="author-block"><a href="https://haozhi.io/">Haozhi Qi</a><sup>*</sup></span>
+      <span class="author-block"><a href="https://haozhi.io/">Haozhi Qi</a><sup>*</sup>,</span>
       <span class="author-block"><a href="https://wangyenjen.github.io/">Yen-Jen Wang</a><sup>*</sup>,</span>
       <span class="author-block"><a href="https://toruowo.github.io/">Toru Lin</a>,</span>
       <span class="author-block"><a href="https://brentyi.github.io/">Brent Yi</a>,</span>
@@ -255,7 +240,7 @@
     </div>
 
     <div class="quick-links">
-      <a href="https://arxiv.org/abs/2512.25072" target="_blank">
+      <a href="https://arxiv.org/abs/2512.25072" target="_blank" rel="noopener">
         <svg style="width: 16px; height: 16px; vertical-align: middle; margin-right: 4px;" viewBox="0 0 24 24">
           <path fill="currentColor"
             d="M16 0H8C6.9 0 6 .9 6 2V18C6 19.1 6.9 20 8 20H20C21.1 20 22 19.1 22 18V6L16 0M20 18H8V2H15V7H20V18M4 4V22H20V24H4C2.9 24 2 23.1 2 22V4H4M10 10V12H18V10H10M10 14V16H15V14H10Z" />
@@ -279,9 +264,9 @@
     </div>
 
     <div class="row">
-      <h5 class="text-center">Abstract:</h5>
-      <p style="font-size: 1.1rem; font-weight: 500; margin-top: 0px;">
-        Humanoid robots hold great promise for operating in human-centric environments, yet achieving robust whole-body coordination across the head, hands, and legs remains a major challenge. We present a system that combines a modular teleoperation interface with a scalable learning framework to address this problem. Our teleoperation design decomposes humanoid control into intuitive submodules, which include hand-eye coordination, grasp primitives, arm end-effector tracking, and locomotion. This modularity allows us to collect high-quality demonstrations efficiently. Building on this, we introduce Choice Policy, an imitation learning approach that generates multiple candidate actions and learns to score them. This architecture enables both fast inference and effective modeling of multimodal behaviors. We validate our approach on two real-world tasks: dishwasher loading and whole-body loco-manipulation for whiteboard wiping. Experiments show that Choice Policy significantly outperforms diffusion policies and standard behavior cloning. Furthermore, our results indicate that hand-eye coordination is critical for success in long-horizon tasks. Our work demonstrates a practical path toward scalable data collection and learning for coordinated humanoid manipulation in unstructured environments.
+      <h5 class="text-center">Overview</h5>
+      <p class="overview">
+        Choice Policy predicts several ways to move in one forward pass and selects the trajectory with the lowest predicted error. We use it to coordinate a humanoid’s gaze, hands, and footsteps as it loads a dishwasher and wipes a whiteboard.
       </p>
     </div>
 
@@ -306,12 +291,18 @@
           </div>
         </div>
       </div>
-      <p>Our framework enables the humanoid to perform diverse, long-horizon tasks. In Dishwasher Loading, the robot coordinates gaze and reach to handle object insertion. In Loco-manipulation Wiping, the system maintains balance and walking stability, showcasing the tight integration of locomotion and manipulation.</p>
+      <p>
+        The robot passes a plate between its hands and turns its head to keep the rack in view.
+        Two more examples show <a href="#choice-selection">how the policy selects actions</a>
+        and <a href="#onboard-views">what the robot sees</a>.
+        In the whiteboard task, the robot picks up an eraser and walks to the board.
+        Watch <a href="#whiteboard-wiping">a second wiping run</a> below.
+      </p>
     </div>
 
     <div class="my-5">
       <h3 class="mt-4 mb-3"> Teleoperation </h3>
-      <img src="./images/teleop.png" alt="Teleoperation" style="width: 100%;">
+      <img src="./images/teleop.png" alt="VR controllers map arm motion, finger controls, gaze, and walking commands to the humanoid." style="width: 100%;">
       <p style="margin-top: 0.8rem; font-size: 1.0rem">
         Our modular teleoperation interface simplifies complex humanoid control by decomposing whole-body movements into intuitive functional submodules.
         By providing automated hand-eye coordination and high-level locomotion primitives via a VR interface,
@@ -320,27 +311,48 @@
     </div>
 
     <div class="my-5">
-      <h3 class="mt-4 mb-3">Comparison of learning method</h3>
-      <center>
-        <img src="./images/learning.png" alt="Stage 3" style="width: 60%;">
-      </center>
+      <h3 class="mt-4 mb-3">How Choice Policy Works</h3>
+      <a class="method-figure" href="./images/learning.png" target="_blank" rel="noopener"
+        aria-label="Open the full-size policy comparison in a new tab">
+        <img src="./images/learning.png" alt="Diffusion Policy uses iterative sampling. Behavior Cloning predicts one trajectory. Choice Policy predicts and scores several trajectories in one forward pass.">
+      </a>
       <p style="margin-top: 0.8rem; font-size: 1.0rem">
-        We introduce <b>Choice Policy</b>,
-        a learning framework designed to handle the inherent multimodality of human expert data.
-        Unlike diffusion models that require iterative sampling, our method generate multiple action candidates and score them in a single forward pass.
+        Two demonstrations can show different ways to pass the same plate between hands.
+        <b>Choice Policy</b> generates several candidate trajectories in a single forward pass.
+        During training, it learns to predict how closely each candidate matches the demonstrated motion.
+        At inference time, the robot follows the candidate with the lowest predicted error.
       </p>
+      <figure class="selection-demo" id="choice-selection">
+        <div class="video-container">
+          <video id="selection-video" autoplay muted loop playsinline controls preload="metadata"
+            width="1920" height="1080" style="height: auto;" poster="./images/choice-selection.jpg"
+            aria-label="Dishwasher loading with the sequence of selected action proposals"
+            aria-describedby="selection-caption">
+            <source data-src="./videos/choice-selection.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption id="selection-caption" class="demo-caption">
+          The blue marks show which of five proposals the policy chose. During the
+          <button type="button" class="video-seek" data-time="3.2" data-play aria-controls="selection-video">grasp</button>,
+          the policy repeatedly selects proposal&nbsp;0. It switches more often during the
+          <button type="button" class="video-seek" data-time="7.3" data-play aria-controls="selection-video">handover</button>.
+          We used the six snapshots in
+          <a href="https://arxiv.org/pdf/2512.25072#page=8" target="_blank" rel="noopener">Figure 6</a>
+          to estimate the yellow cursor’s position. It disappears after the last snapshot.
+        </figcaption>
+      </figure>
     </div>
 
     <div class="my-5">
-      <h4 class="text-center mt-4 mb-3">Evaluation (10 Consecutive Trials)</h4>
-      <p class="text-left" style="margin-top: 0.8rem; font-size: 1.0rem">
-        We evaluate the robustness of our approach under standard operating conditions,
-        where the robot is tasked with autonomously loading three colored plates into a dishwasher.
+      <h4 class="text-center mt-4 mb-3">Dishwasher Loading Evaluation</h4>
+      <p>
+        We evaluate each policy in a standard setting and two out-of-distribution (OOD) settings.
+        The robot picks up a plate, passes it to the other hand, and inserts it into the dishwasher rack.
+        Each counter shows successes at that stage out of the trials scored so far.
       </p>
       <p>
-        Behavior Cloning (BC) often fails due to its inability to capture the multimodal nature of the demonstrations,
-        Diffusion Policy is capable of modeling the distribution but suffers from high latency
-        In contrast, our Choice Policy successfully completes the task by efficiently modeling multiple candidate actions in a single forward pass, providing the precise, high-frequency control.
+        In the <strong>standard setting</strong>, plate colors and positions fall within the training distribution.
+        Choice Policy inserts 7 of 10 plates. Behavior Cloning and Diffusion Policy each insert 5 of 10.
       </p>
       <div class="row mt-4">
         <div class="col-md-4">
@@ -370,22 +382,168 @@
           </div>
         </div>
       </div>
+      <p class="mt-4">
+        <strong>Color OOD</strong> tests whether each policy can handle a new plate color.
+        We use a green plate at a familiar position after training on pink, blue, and brown plates.
+        Choice Policy completes <strong>8 of 10 handovers</strong>. Its counters include the first trial, which is not shown.
+        In that trial, the robot picked up and passed the plate but failed to insert it.
+      </p>
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <h5 class="text-center mb-3">Choice Policy</h5>
+          <div class="video-container">
+            <video autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080" style="height: auto;"
+              aria-label="Choice Policy, Color OOD, 10 trials counted, trials 2 through 10 shown at 10 times normal speed">
+              <source data-src="./videos/eval/color_cp.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <h5 class="text-center mb-3">Behavior Cloning Policy</h5>
+          <div class="video-container">
+            <video autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080" style="height: auto;"
+              aria-label="Behavior Cloning Policy, Color OOD, 10 trials at 10 times normal speed">
+              <source data-src="./videos/eval/color_bc.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <h5 class="text-center mb-3">Diffusion Policy</h5>
+          <div class="video-container">
+            <video autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080" style="height: auto;"
+              aria-label="Diffusion Policy, Color OOD, 10 trials at 10 times normal speed">
+              <source data-src="./videos/eval/color_dp.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+      <p class="mt-4">
+        <strong>Position OOD</strong> tests how each policy handles a familiar plate placed just outside the range of training positions.
+        <a href="https://arxiv.org/pdf/2512.25072#page=7" target="_blank" rel="noopener">Table II</a> reports the original results for both OOD settings.
+      </p>
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <h5 class="text-center mb-3">Choice Policy</h5>
+          <div class="video-container">
+            <video autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080" style="height: auto;"
+              aria-label="Choice Policy, Position OOD, 10 trials at 10 times normal speed">
+              <source data-src="./videos/eval/position_cp.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <h5 class="text-center mb-3">Behavior Cloning Policy</h5>
+          <div class="video-container">
+            <video autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080" style="height: auto;"
+              aria-label="Behavior Cloning Policy, Position OOD, 10 trials at 10 times normal speed">
+              <source data-src="./videos/eval/position_bc.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <h5 class="text-center mb-3">Diffusion Policy</h5>
+          <div class="video-container">
+            <video autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080" style="height: auto;"
+              aria-label="Diffusion Policy, Position OOD, 10 trials at 10 times normal speed">
+              <source data-src="./videos/eval/position_dp.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+      <h4 class="text-center mt-5 mb-3">Hand-Eye Coordination Ablation</h4>
+      <p>
+        We repeat the standard evaluation with the head camera fixed.
+        Diffusion Policy successfully inserts 1 of 10 plates, compared with 5 of 10 with active hand tracking
+        (<a href="https://arxiv.org/pdf/2512.25072#page=6" target="_blank" rel="noopener">Table I</a>).
+      </p>
+      <div class="row mt-4">
+        <div class="col-md-4">
+          <h5 class="text-center mb-3">Choice Policy</h5>
+          <div class="video-container">
+            <video autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080" style="height: auto;"
+              aria-label="Choice Policy, fixed head camera, 10 trials at 10 times normal speed">
+              <source data-src="./videos/eval/fixed_cp.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <h5 class="text-center mb-3">Behavior Cloning Policy</h5>
+          <div class="video-container">
+            <video autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080" style="height: auto;"
+              aria-label="Behavior Cloning Policy, fixed head camera, 10 trials at 10 times normal speed">
+              <source data-src="./videos/eval/fixed_bc.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <h5 class="text-center mb-3">Diffusion Policy</h5>
+          <div class="video-container">
+            <video autoplay muted loop playsinline controls preload="metadata" width="1920" height="1080" style="height: auto;"
+              aria-label="Diffusion Policy, fixed head camera, 10 trials at 10 times normal speed">
+              <source data-src="./videos/eval/fixed_dp.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
       <p class="text-muted" style="font-size: 0.85rem; font-style: italic; margin-top: 1rem;">
-        *Note: To ensure a fair assessment of policy performance, trials interrupted by external hardware failures or network connection timeouts are excluded from the success rate statistics.
+        All evaluation videos play at 10× speed. If a stage fails, the remaining stages count as failures for that trial.
+        We exclude trials interrupted by hardware failures or network timeouts.
       </p>
     </div>
 
+    <div class="row my-5 gy-4 gy-md-0">
+      <section class="col-md-6 task-demo" id="onboard-views">
+        <h4 class="text-center mb-3">Head and Wrist Cameras</h4>
+        <div class="video-container">
+          <video id="onboard-video" autoplay muted loop playsinline controls preload="metadata"
+            width="1920" height="1080" style="height: auto;" poster="./images/onboard-views.jpg"
+            aria-label="Head and wrist cameras during active hand tracking"
+            aria-describedby="onboard-caption">
+            <source data-src="./videos/onboard-views.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p id="onboard-caption" class="demo-caption">
+          At <button type="button" class="video-seek" data-time="13.4" aria-controls="onboard-video">13.4 s</button>,
+          the plate blocks the right wrist camera. The head camera still shows the rack as the robot turns
+          to insert the plate. All three views play at 20 frames per second.
+        </p>
+      </section>
+
+      <section class="col-md-6 task-demo" id="whiteboard-wiping">
+        <h4 class="text-center mb-3">Whiteboard Wiping</h4>
+        <div class="video-container">
+          <video id="whiteboard-video" autoplay muted loop playsinline controls preload="metadata"
+            width="1920" height="1080" style="height: auto;" poster="./images/whiteboard-wiping.jpg"
+            aria-label="A second whiteboard run at normal speed, from picking up the eraser to removing the mark"
+            aria-describedby="whiteboard-caption">
+            <source data-src="./videos/whiteboard-wiping.mp4" type="video/mp4">
+          </video>
+        </div>
+        <p id="whiteboard-caption" class="demo-caption">
+          In this second run, shown at normal speed, the robot picks up the eraser and steps sideways.
+          Compare the vertical mark at
+          <button type="button" class="video-seek" data-time="26" aria-controls="whiteboard-video">26 s</button>
+          with the same spot after the downward stroke at
+          <button type="button" class="video-seek" data-time="36.5" aria-controls="whiteboard-video">36.5 s</button>.
+        </p>
+      </section>
+    </div>
+
     <div class="row my-5">
-      <h2>Citation</h2>
+      <h2 class="text-center" id="citation">Citation</h2>
       <div class="col-md-12 mt-3">
-        <pre>
-          @article{qi2025coordinated,
-             title={Coordinated Humanoid Manipulation with Choice Policies},
-             author={Qi, Haozhi and Wang, Yen-Jen and Lin, Toru and Yi Brent and Ma, Yi and Sreenath, Koushil and Malik, Jitendra},
-             journal={arXiv:2512.25072}
-             year={2025}
-          }
-        </pre>
+        <pre class="citation" tabindex="0" aria-labelledby="citation">@article{qi2025coordinated,
+  title	= {Coordinated Humanoid Manipulation with Choice Policies},
+  author	= {Qi, Haozhi and Wang, Yen-Jen and Lin, Toru and Yi, Brent and Ma, Yi and Sreenath, Koushil and Malik, Jitendra},
+  journal	= {arXiv preprint arXiv:2512.25072},
+  year	= {2025}
+}</pre>
       </div>
     </div>
 
@@ -413,101 +571,40 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function () {
-      function makeSlider(videoIds, prevBtnId, nextBtnId, indicatorId, trackId) {
-        const prevBtn = document.getElementById(prevBtnId);
-        const nextBtn = document.getElementById(nextBtnId);
-        const indicatorContainer = document.getElementById(indicatorId);
-        const track = document.getElementById(trackId);
+    // Load a clip on first sight or when a reader jumps to a specific moment.
+    function loadVideo(video) {
+      const source = video.querySelector('source[data-src]');
+      if (!source || source.hasAttribute('src')) return;
+      source.src = source.dataset.src;
+      video.load();
+    }
 
-        let index = 0;
-        const total = videoIds.length;
-
-        const dots = videoIds.map((_, i) => {
-          const dot = document.createElement('button');
-          dot.type = 'button';
-          dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
-          dot.addEventListener('click', function () {
-            slideTo(i);
-          });
-          indicatorContainer.appendChild(dot);
-          return dot;
-        });
-
-        function updateIndicators() {
-          dots.forEach((d, i) => {
-            d.classList.toggle('active', i === index);
-          });
+    const videos = document.querySelectorAll('video');
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          loadVideo(entry.target);
+          observer.unobserve(entry.target);
         }
-
-        function slideTo(nextIndex) {
-          index = nextIndex;
-          track.style.transform = `translateX(-${index * 100}%)`;
-          updateIndicators();
-        }
-
-        prevBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          const next = (index - 1 + total) % total;
-          slideTo(next);
-        });
-
-        nextBtn.addEventListener('click', function (e) {
-          e.preventDefault();
-          const next = (index + 1) % total;
-          slideTo(next);
-        });
-      }
-
-      // TLDR slider
-      makeSlider(
-        ['tldr-video-0', 'tldr-video-1', 'tldr-video-2', 'tldr-video-3', 'tldr-video-4', 'tldr-video-5', 'tldr-video-6', 'tldr-video-7'],
-        'tldr-prev',
-        'tldr-next',
-        'tldr-indicators',
-        'tldr-track'
-      );
-
-      // Bolt-nut slider
-      makeSlider(
-        ['bn-video-0', 'bn-video-1', 'bn-video-2', 'bn-video-3'],
-        'bn-prev',
-        'bn-next',
-        'bn-indicators',
-        'bn-track'
-      );
-
-      // Screwdriver slider
-      makeSlider(
-        ['sc-video-0', 'sc-video-1'],
-        'sc-prev',
-        'sc-next',
-        'sc-indicators',
-        'sc-track'
-      );
-    });
-
-    // Lazy loading for videos
-    document.addEventListener("DOMContentLoaded", function() {
-      const videoElements = document.querySelectorAll("video");
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            const videoElement = entry.target;
-            const source = videoElement.querySelector('source[data-src]');
-            if (source) {
-              source.src = source.getAttribute("data-src");
-              videoElement.load();
-            }
-            observer.unobserve(videoElement);
-          }
-        });
       }, { threshold: 0.1 });
 
-      videoElements.forEach(video => {
-        const source = video.querySelector('source[data-src]');
-        if (source) {
-          observer.observe(video);
+      videos.forEach(video => observer.observe(video));
+    } else {
+      videos.forEach(loadVideo);
+    }
+
+    document.querySelectorAll('.video-seek').forEach(button => {
+      button.addEventListener('click', () => {
+        const video = document.getElementById(button.getAttribute('aria-controls'));
+        loadVideo(video);
+        const play = button.hasAttribute('data-play');
+        if (!play) video.pause();
+        video.currentTime = Number(button.dataset.time);
+        if (play) video.play().catch(() => {});
+        const rect = video.getBoundingClientRect();
+        if (rect.top < 0 || rect.bottom > window.innerHeight) {
+          video.scrollIntoView({ block: 'center' });
         }
       });
     });
